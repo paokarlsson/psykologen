@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Psykologen: en pratbubbla där Erik skriver, på appens vinröda accentfärg. -->
+  <rect width="512" height="512" rx="112" fill="#7a2142"/>
+  <g transform="translate(256 256) scale(1.0) translate(-256 -272)">
+    <path d="M150 112 H362 A70 70 0 0 1 432 182 V302 A70 70 0 0 1 362 372 H220 L136 432 L152 372 H150 A70 70 0 0 1 80 302 V182 A70 70 0 0 1 150 112 Z" fill="#fff5f7"/>
+    <circle cx="178" cy="242" r="30" fill="#7a2142"/>
+    <circle cx="256" cy="242" r="30" fill="#7a2142"/>
+    <circle cx="334" cy="242" r="30" fill="#7a2142"/>
+  </g>
+</svg>

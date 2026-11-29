@@ -8,6 +8,11 @@
 	root * /srv
 	encode gzip
 
+	# Service workern måste alltid hämtas färsk, annars dröjer en ny version kvar.
+	header /sw.js Cache-Control "no-cache"
+	# Caddy känner inte alltid igen ändelsen; manifestet ska ha sin egen typ.
+	header /manifest.webmanifest Content-Type "application/manifest+json"
+
 	# SPA-routing: /chatt finns inte som fil, men Angular-routern klarar den.
 	try_files {path} /index.html
 	file_server
