@@ -1,17 +1,28 @@
 package se.olaslab.psykologen.controller;
 
-import static spola.json.codec.JsonCodec.field;
-import static spola.json.codec.JsonCodecs.BOOLEAN;
-import static spola.json.codec.JsonCodecs.DOUBLE;
-import static spola.json.codec.JsonCodecs.STRING;
-import static spola.json.codec.JsonCodecs.list;
-import static spola.json.codec.JsonCodecs.map;
-import static spola.json.codec.JsonCodecs.nullable;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodec.field;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.BOOLEAN;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.DOUBLE;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.STRING;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.list;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.map;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.nullable;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
+import se.olaslab.psykologen.platform.http.Response;
+import se.olaslab.psykologen.platform.json.JsonNull;
+import se.olaslab.psykologen.platform.json.JsonNumber;
+import se.olaslab.psykologen.platform.json.JsonObject;
+import se.olaslab.psykologen.platform.json.JsonString;
+import se.olaslab.psykologen.platform.json.JsonValue;
+import se.olaslab.psykologen.platform.json.codec.JsonCodec;
+import se.olaslab.psykologen.platform.security.web.WebSecurity;
+import se.olaslab.psykologen.platform.web.Responses;
+import se.olaslab.psykologen.platform.web.RouterBuilder;
+import se.olaslab.psykologen.platform.web.WebRequest;
 import se.olaslab.psykologen.prompt.PromptSettings;
 import se.olaslab.psykologen.service.PsykologenService;
 import se.olaslab.psykologen.service.UserSessionRegistry;
@@ -19,17 +30,6 @@ import se.olaslab.psykologen.session.ChatMessage;
 import se.olaslab.psykologen.storage.HistoryEntry;
 import se.olaslab.psykologen.trace.LlmCall;
 import se.olaslab.psykologen.trace.TraceSummary;
-import spola.http.Response;
-import spola.json.JsonNull;
-import spola.json.JsonNumber;
-import spola.json.JsonObject;
-import spola.json.JsonString;
-import spola.json.JsonValue;
-import spola.json.codec.JsonCodec;
-import spola.security.web.WebSecurity;
-import spola.web.Responses;
-import spola.web.RouterBuilder;
-import spola.web.WebRequest;
 
 /** {@code /api/psykologen}: samtalet, artefakterna, traceen och inställningarna för den inloggade användaren. */
 public class PsykologenController {

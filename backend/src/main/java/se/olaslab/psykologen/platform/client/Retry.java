@@ -1,4 +1,4 @@
-package se.olaslab.psykologen.spolabehov.retry;
+package se.olaslab.psykologen.platform.client;
 
 import java.time.Duration;
 import java.util.Optional;
@@ -6,22 +6,15 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.LongFunction;
 
-import spola.client.RestClientException;
-import spola.client.RestClientResponseException;
-import spola.client.RestClientTransportException;
-
 /**
- * Försöker igen när ett anrop med {@code spola.client} misslyckas tillfälligt, som Anthropics
- * Java-SDK gjorde innan appen gick över till Spola: vid 408, 409, 429, 5xx (också 529,
- * "overloaded") och när ingen anslutning gick att få. En tidsgräns som gått ut försöks inte
- * igen, eftersom anropet redan har väntat hela tidsgränsen.
+ * Försöker igen när ett anrop med {@link RestClient} misslyckas tillfälligt, som Anthropics
+ * Java-SDK gör: vid 408, 409, 429, 5xx (också 529, "overloaded") och när ingen anslutning gick att
+ * få. En tidsgräns som gått ut försöks inte igen, eftersom anropet redan har väntat hela
+ * tidsgränsen.
  *
- * <p>Väntetiden är den servern anger i {@code retry-after-ms} eller {@code retry-after} (högst
- * en minut), annars 0,5 s, 1 s, 2 s och så vidare upp till 8 s, med lite slump så att flera
- * trådar inte försöker samtidigt.
- *
- * <p>Tillfällig lösning tills Spola har en motsvarighet till Spring Retry. Behovet ligger i
- * Spola-repot, {@code uppdrag/behov/2026-10-19-omforsok.md}.
+ * <p>Väntetiden är den servern anger i {@code retry-after-ms} eller {@code retry-after} (högst en
+ * minut), annars 0,5 s, 1 s, 2 s och så vidare upp till 8 s, med lite slump så att flera trådar
+ * inte försöker samtidigt.
  */
 public final class Retry {
 
@@ -52,7 +45,7 @@ public final class Retry {
     }
 
     public <T> T call(Callable<T> call) throws Exception {
-        for (int retry = 0;; retry++) {
+        for (int retry = 0; ; retry++) {
             try {
                 return call.call();
             } catch (RestClientException e) {
@@ -80,8 +73,12 @@ public final class Retry {
             return Optional.empty();
         }
         var headers = response.headers();
-        return headers.firstValue("retry-after-ms").flatMap(value -> parse(value, Duration::ofMillis))
-                .or(() -> headers.firstValue("retry-after").flatMap(value -> parse(value, Duration::ofSeconds)))
+        return headers.firstValue("retry-after-ms")
+                .flatMap(value -> parse(value, Duration::ofMillis))
+                .or(
+                        () ->
+                                headers.firstValue("retry-after")
+                                        .flatMap(value -> parse(value, Duration::ofSeconds)))
                 .filter(delay -> !delay.isNegative() && delay.compareTo(MAX_SERVER_DELAY) <= 0);
     }
 

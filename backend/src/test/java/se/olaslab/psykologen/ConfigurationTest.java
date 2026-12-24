@@ -1,10 +1,10 @@
 package se.olaslab.psykologen;
 
-import static spola.test.Assertions.assertEquals;
-import static spola.test.Assertions.assertThrows;
-import static spola.test.Assertions.assertTrue;
-import static spola.test.Tests.suite;
-import static spola.test.Tests.test;
+import static se.olaslab.psykologen.testing.Assertions.assertEquals;
+import static se.olaslab.psykologen.testing.Assertions.assertThrows;
+import static se.olaslab.psykologen.testing.Assertions.assertTrue;
+import static se.olaslab.psykologen.testing.Suite.suite;
+import static se.olaslab.psykologen.testing.Suite.test;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -18,11 +18,11 @@ import java.util.Optional;
 import se.olaslab.psykologen.auth.AuthProperties;
 import se.olaslab.psykologen.auth.PasswordHashRunner;
 import se.olaslab.psykologen.auth.SecurityConfig;
+import se.olaslab.psykologen.platform.config.Config;
+import se.olaslab.psykologen.platform.config.ConfigException;
+import se.olaslab.psykologen.platform.security.AuthResult;
 import se.olaslab.psykologen.service.UserSessionRegistry;
-import spola.config.Config;
-import spola.config.ConfigException;
-import spola.security.AuthResult;
-import spola.test.Suite;
+import se.olaslab.psykologen.testing.Suite;
 
 /** backend/.env, miljövariablerna och {@code --hash-password}. */
 public final class ConfigurationTest {

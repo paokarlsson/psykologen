@@ -1,8 +1,8 @@
 package se.olaslab.psykologen.session;
 
-import static spola.json.codec.JsonCodecs.STRING;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.STRING;
 
-import spola.json.codec.JsonCodec;
+import se.olaslab.psykologen.platform.json.codec.JsonCodec;
 
 public enum Role {
     SYSTEM,

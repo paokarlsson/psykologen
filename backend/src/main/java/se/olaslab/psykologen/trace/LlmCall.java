@@ -1,17 +1,17 @@
 package se.olaslab.psykologen.trace;
 
-import static spola.json.codec.JsonCodec.field;
-import static spola.json.codec.JsonCodecs.DOUBLE;
-import static spola.json.codec.JsonCodecs.INT;
-import static spola.json.codec.JsonCodecs.LONG;
-import static spola.json.codec.JsonCodecs.STRING;
-import static spola.json.codec.JsonCodecs.list;
-import static spola.json.codec.JsonCodecs.nullable;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodec.field;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.DOUBLE;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.INT;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.LONG;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.STRING;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.list;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.nullable;
 
 import java.util.List;
 
+import se.olaslab.psykologen.platform.json.codec.JsonCodec;
 import se.olaslab.psykologen.session.ChatMessage;
-import spola.json.codec.JsonCodec;
 
 /**
  * Ett enskilt LLM-anrop, så som det faktiskt gick iväg.

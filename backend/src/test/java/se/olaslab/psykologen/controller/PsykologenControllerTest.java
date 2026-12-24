@@ -1,18 +1,18 @@
 package se.olaslab.psykologen.controller;
 
-import static spola.test.Assertions.assertEquals;
-import static spola.test.Assertions.assertFalse;
-import static spola.test.Assertions.assertTrue;
-import static spola.test.Tests.suite;
-import static spola.test.Tests.test;
+import static se.olaslab.psykologen.testing.Assertions.assertEquals;
+import static se.olaslab.psykologen.testing.Assertions.assertFalse;
+import static se.olaslab.psykologen.testing.Assertions.assertTrue;
+import static se.olaslab.psykologen.testing.Suite.suite;
+import static se.olaslab.psykologen.testing.Suite.test;
 
 import java.io.IOException;
 
 import se.olaslab.psykologen.Browser;
 import se.olaslab.psykologen.TestApp;
-import spola.json.JsonObject;
-import spola.json.JsonValue;
-import spola.test.Suite;
+import se.olaslab.psykologen.platform.json.JsonObject;
+import se.olaslab.psykologen.platform.json.JsonValue;
+import se.olaslab.psykologen.testing.Suite;
 
 /** Svaren har de fält och typer som frontendens {@code api.service.ts} läser. */
 public final class PsykologenControllerTest {
@@ -116,8 +116,8 @@ public final class PsykologenControllerTest {
         assertEquals("fake-modell", call.string("model"));
         assertEquals("Fejkat svar", call.string("responseText"));
         // Okänt pris och lyckat anrop skrivs som null, inte utelämnade.
-        assertTrue(call.get("costUsd") instanceof spola.json.JsonNull, call.toString());
-        assertTrue(call.get("error") instanceof spola.json.JsonNull, call.toString());
+        assertTrue(call.get("costUsd") instanceof se.olaslab.psykologen.platform.json.JsonNull, call.toString());
+        assertTrue(call.get("error") instanceof se.olaslab.psykologen.platform.json.JsonNull, call.toString());
         call.array("sentMessages");
         trace.array("thoughts");
         trace.array("openThreads");

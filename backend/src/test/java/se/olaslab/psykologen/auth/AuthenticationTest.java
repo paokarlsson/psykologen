@@ -1,10 +1,10 @@
 package se.olaslab.psykologen.auth;
 
-import static spola.test.Assertions.assertEquals;
-import static spola.test.Assertions.assertFalse;
-import static spola.test.Assertions.assertTrue;
-import static spola.test.Tests.suite;
-import static spola.test.Tests.test;
+import static se.olaslab.psykologen.testing.Assertions.assertEquals;
+import static se.olaslab.psykologen.testing.Assertions.assertFalse;
+import static se.olaslab.psykologen.testing.Assertions.assertTrue;
+import static se.olaslab.psykologen.testing.Suite.suite;
+import static se.olaslab.psykologen.testing.Suite.test;
 
 import java.io.IOException;
 import java.net.URI;
@@ -12,7 +12,7 @@ import java.nio.file.Files;
 
 import se.olaslab.psykologen.Browser;
 import se.olaslab.psykologen.TestApp;
-import spola.test.Suite;
+import se.olaslab.psykologen.testing.Suite;
 
 /** Inloggningen och åtkomsten genom en riktig server, som frontenden använder den. */
 public final class AuthenticationTest {

@@ -3,7 +3,7 @@ package se.olaslab.psykologen.auth;
 import java.io.PrintStream;
 import java.util.Optional;
 
-import spola.security.PasswordHasher;
+import se.olaslab.psykologen.platform.security.PasswordHasher;
 
 /**
  * Skriver ut en lösenordshash till {@code backend/.env}:

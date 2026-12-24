@@ -1,13 +1,13 @@
 package se.olaslab.psykologen.session;
 
-import static spola.test.Assertions.assertEquals;
-import static spola.test.Assertions.assertTrue;
-import static spola.test.Tests.suite;
-import static spola.test.Tests.test;
+import static se.olaslab.psykologen.testing.Assertions.assertEquals;
+import static se.olaslab.psykologen.testing.Assertions.assertTrue;
+import static se.olaslab.psykologen.testing.Suite.suite;
+import static se.olaslab.psykologen.testing.Suite.test;
 
 import java.util.List;
 
-import spola.test.Suite;
+import se.olaslab.psykologen.testing.Suite;
 
 public final class ConversationSessionTest {
 

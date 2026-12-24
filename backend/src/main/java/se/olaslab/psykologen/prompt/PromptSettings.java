@@ -1,16 +1,16 @@
 package se.olaslab.psykologen.prompt;
 
-import static spola.json.codec.JsonCodec.field;
-import static spola.json.codec.JsonCodecs.BOOLEAN;
-import static spola.json.codec.JsonCodecs.DOUBLE;
-import static spola.json.codec.JsonCodecs.STRING;
-import static spola.json.codec.JsonCodecs.list;
-import static spola.json.codec.JsonCodecs.map;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodec.field;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.BOOLEAN;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.DOUBLE;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.STRING;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.list;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.map;
 
 import java.util.List;
 import java.util.Map;
 
-import spola.json.codec.JsonCodec;
+import se.olaslab.psykologen.platform.json.codec.JsonCodec;
 
 /** Det inställningssidan visar: promptarna, standardvärdena, sessionslängden och kontextstrategierna. */
 public record PromptSettings(

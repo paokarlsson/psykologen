@@ -12,13 +12,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import se.olaslab.psykologen.auth.SecurityConfig;
+import se.olaslab.psykologen.platform.config.Config;
+import se.olaslab.psykologen.platform.http.HttpServer;
+import se.olaslab.psykologen.platform.http.HttpServerOptions;
 import se.olaslab.psykologen.service.UserSessionRegistry;
 import se.olaslab.psykologen.service.ai.AiClient;
 import se.olaslab.psykologen.service.ai.AiResponse;
 import se.olaslab.psykologen.session.ChatMessage;
-import spola.config.Config;
-import spola.http.HttpServer;
-import spola.http.HttpServerOptions;
 
 /**
  * Hela appen på en ledig port, med två konton och en AI-klient som svarar "Fejkat svar":

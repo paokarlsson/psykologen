@@ -5,17 +5,17 @@ import java.time.InstantSource;
 import java.util.Map;
 import java.util.Set;
 
-import spola.security.Authenticator;
-import spola.security.BCryptPasswordHasher;
-import spola.security.InMemoryUserStore;
-import spola.security.PasswordHasher;
-import spola.security.User;
-import spola.security.web.AccessRule;
-import spola.security.web.Csrf;
-import spola.security.web.RequestMatcher;
-import spola.security.web.WebSecurity;
-import spola.web.SessionOptions;
-import spola.web.Sessions;
+import se.olaslab.psykologen.platform.security.Authenticator;
+import se.olaslab.psykologen.platform.security.BCryptPasswordHasher;
+import se.olaslab.psykologen.platform.security.InMemoryUserStore;
+import se.olaslab.psykologen.platform.security.PasswordHasher;
+import se.olaslab.psykologen.platform.security.User;
+import se.olaslab.psykologen.platform.security.web.AccessRule;
+import se.olaslab.psykologen.platform.security.web.Csrf;
+import se.olaslab.psykologen.platform.security.web.RequestMatcher;
+import se.olaslab.psykologen.platform.security.web.WebSecurity;
+import se.olaslab.psykologen.platform.web.SessionOptions;
+import se.olaslab.psykologen.platform.web.Sessions;
 
 /** Inloggningen med session, CSRF-skyddet för Angular och vilka vägar som är öppna. */
 public final class SecurityConfig {

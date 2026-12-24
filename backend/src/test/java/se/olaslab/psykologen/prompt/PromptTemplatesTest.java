@@ -1,12 +1,12 @@
 package se.olaslab.psykologen.prompt;
 
-import static spola.test.Assertions.assertEquals;
-import static spola.test.Assertions.assertTrue;
-import static spola.test.Tests.suite;
-import static spola.test.Tests.test;
+import static se.olaslab.psykologen.testing.Assertions.assertEquals;
+import static se.olaslab.psykologen.testing.Assertions.assertTrue;
+import static se.olaslab.psykologen.testing.Suite.suite;
+import static se.olaslab.psykologen.testing.Suite.test;
 
 import se.olaslab.psykologen.intervention.Interventions;
-import spola.test.Suite;
+import se.olaslab.psykologen.testing.Suite;
 
 public final class PromptTemplatesTest {
 

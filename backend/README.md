@@ -1,15 +1,13 @@
 # Psykologen Backend
 
-Backend för Psykologen-applikationen, byggd på [Spola](https://github.com/paokarlsson/spola) 0.2.0:
-ett Java 25-ramverk som ersätter Spring och Lombok med vanlig Java-kod. Inga beroenden utöver
-JDK:n och Spola-modulerna, som `Build.java` hämtar till `lib/`.
+Backend för Psykologen-applikationen, i Java 25 utan beroenden utöver JDK:n. Det som annars hade
+kommit från Spring och Lombok ligger som vanlig Java-kod i paketet `platform` (se nedan).
 
 ## Förutsättningar
 
 - Java 25 (en JDK, eftersom bygget kompilerar)
 
-Inget byggverktyg behövs. `Build.java` körs direkt av `java`. Första bygget behöver nätverk för
-att hämta Spola-jarfilerna (se nedan).
+Inget byggverktyg behövs. `Build.java` körs direkt av `java`, och bygget hämtar ingenting.
 
 ## Konfiguration
 
@@ -47,7 +45,7 @@ Backend startar på port 8080.
 ```bash
 java Build.java
 ```
-Kompilerar appen och kör alla tester med `spola.test`. Testerna täcker bland annat att API:t
+Kompilerar appen och kör alla tester med testköraren i `testing`. Testerna täcker bland annat att API:t
 kräver inloggning och CSRF-huvudet, att två användare inte kommer åt varandras profil och
 trace, att JSON-svaren har de fält frontenden läser, AI-klienterna mot låtsasservrar (också
 omförsöken vid 529) och att filer som Spring-versionen skrev går att läsa.
@@ -56,41 +54,41 @@ omförsöken vid 529) och att filer som Spring-versionen skrev går att läsa.
 
 Dockerfilen kompilerar med `java Build.java compile` och kör appen på modulvägen:
 ```bash
-java --module-path lib:out/main --module psykologen/se.olaslab.psykologen.PsykologenApplication
+java --module-path out/main --module psykologen/se.olaslab.psykologen.PsykologenApplication
 ```
 
 ## Struktur
 
 ```
-Build.java                    bygget: compile, test (standard), run, fetch och upgrade
-lib/SHA256SUMS                vilka Spola-moduler och vilken version; jar-filerna hämtas hit
-src/main/java/module-info.java vilka Spola-moduler appen använder
+Build.java                    bygget: compile, test (standard) och run
+src/main/java/module-info.java JDK-modulerna appen använder
 src/main/java/se/olaslab/psykologen/
   PsykologenApplication.java  main: konfigurationen och all wiring, i vanlig Java
   auth/                       inloggning, sessioner, CSRF och lösenordshashar
   controller/                 /api/psykologen
-  spolabehov/retry/           omförsök mot AI-API:erna, tills Spola har en motsvarighet
-src/test/java/                tester; AllTests kör alla
+  service/, storage/, ...     samtalet, AI-klienterna och filerna
+  platform/                   infrastrukturen som appen står på, se nedan
+src/test/java/se/olaslab/psykologen/
+  AllTests.java               kör alla tester
+  testing/                    testköraren: Suite, Runner och Assertions
 ```
 
-## Spola-jarfilerna
+## Infrastrukturen i `platform`
 
-Bara `lib/SHA256SUMS` är incheckad. Den listar de Spola-moduler appen använder, med version och
-kontrollsumma från Spolas [release](https://github.com/paokarlsson/spola/releases/tag/v0.2.0).
-Alla kommandon i `Build.java` hämtar först de jar-filer som saknas i `lib/` från releasen och
-kontrollerar dem mot summorna. Stämmer en fil inte avbryts bygget. Jar-filerna är gitignorerade,
-och en hämtning görs bara när en fil saknas eller har ändrats. Utan bygget:
-```bash
-java Build.java fetch
-```
+Paketen under `platform` vet ingenting om psykologen, profiler eller promptar. Resten av appen
+använder dem, aldrig tvärtom. Varje paket har en beskrivning i sin `package-info.java`.
 
-Byt till en annan release (summorna tas från releasens `SHA256SUMS`):
-```bash
-java Build.java upgrade 0.3.0
-```
-Det skriver om `lib/SHA256SUMS` och hämtar de nya filerna, så uppgraderingen syns i diffen som
-nya versioner och summor. Ska appen använda en modul till, lägg till dess rad från releasens
-`SHA256SUMS` i `lib/SHA256SUMS`.
+| Paket | Innehåll | Bygger på |
+| --- | --- | --- |
+| `util` | loggning och `Lazy` | |
+| `config` | konfiguration ur `.env`, miljövariabler och argument | |
+| `json` | läsa och skriva JSON | |
+| `json.codec` | översätta mellan JSON och Java-typer | `json` |
+| `http` | HTTP/1.1-servern | |
+| `web` | router, filter, sessioner, cookies och felsvar | `http`, `json`, `json.codec` |
+| `client` | HTTP-klient för andra API:er, med omförsök | `json`, `json.codec` |
+| `security` | användare, BCrypt och lösenordskontroll | |
+| `security.web` | åtkomstregler, inloggning i sessionen och CSRF | `security`, `http`, `web` |
 
-Uppdatera också versionen i `CLAUDE.md`. Behöver appen något som Spring hade gett den men som
-Spola saknar, se `CLAUDE.md`.
+Koden kommer från ramverket Spola 0.2.0, som inte längre finns. Källkoden återskapades ur
+jar-filerna i git-historiken, och det som appen inte använder togs bort.

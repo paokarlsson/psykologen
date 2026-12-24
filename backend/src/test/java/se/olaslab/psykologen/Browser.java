@@ -10,8 +10,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import spola.json.Json;
-import spola.json.JsonObject;
+import se.olaslab.psykologen.platform.json.Json;
+import se.olaslab.psykologen.platform.json.JsonObject;
 
 /**
  * En webbläsare med Angulars beteende, för tester mot en riktig server: den sparar cookies och

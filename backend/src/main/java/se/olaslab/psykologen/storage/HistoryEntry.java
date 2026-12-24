@@ -1,12 +1,12 @@
 package se.olaslab.psykologen.storage;
 
-import static spola.json.codec.JsonCodec.field;
-import static spola.json.codec.JsonCodecs.DOUBLE;
-import static spola.json.codec.JsonCodecs.LONG;
-import static spola.json.codec.JsonCodecs.STRING;
-import static spola.json.codec.JsonCodecs.nullable;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodec.field;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.DOUBLE;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.LONG;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.STRING;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.nullable;
 
-import spola.json.codec.JsonCodec;
+import se.olaslab.psykologen.platform.json.codec.JsonCodec;
 
 public record HistoryEntry(String type, long timestamp, double elapsedMinutes, String change) {
 

@@ -1,11 +1,11 @@
 package se.olaslab.psykologen.prompt;
 
-import static spola.json.codec.JsonCodec.field;
-import static spola.json.codec.JsonCodecs.BOOLEAN;
-import static spola.json.codec.JsonCodecs.DOUBLE;
-import static spola.json.codec.JsonCodecs.STRING;
-import static spola.json.codec.JsonCodecs.map;
-import static spola.json.codec.JsonCodecs.nullable;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodec.field;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.BOOLEAN;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.DOUBLE;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.STRING;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.map;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.nullable;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -14,9 +14,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import se.olaslab.psykologen.context.ContextStrategies;
-import spola.json.JsonParseException;
-import spola.json.codec.JsonCodec;
-import spola.json.codec.JsonMappingException;
+import se.olaslab.psykologen.platform.json.JsonParseException;
+import se.olaslab.psykologen.platform.json.codec.JsonCodec;
+import se.olaslab.psykologen.platform.json.codec.JsonMappingException;
 
 public class PromptStore {
 
