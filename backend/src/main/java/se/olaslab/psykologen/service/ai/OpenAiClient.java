@@ -1,22 +1,22 @@
 package se.olaslab.psykologen.service.ai;
 
-import static spola.json.codec.JsonCodec.field;
-import static spola.json.codec.JsonCodec.optionalField;
-import static spola.json.codec.JsonCodecs.INT;
-import static spola.json.codec.JsonCodecs.STRING;
-import static spola.json.codec.JsonCodecs.list;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodec.field;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodec.optionalField;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.INT;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.STRING;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.list;
 
 import java.net.URI;
 import java.util.List;
 import java.util.Optional;
 
+import se.olaslab.psykologen.platform.client.RestClient;
+import se.olaslab.psykologen.platform.json.codec.JsonCodec;
+import se.olaslab.psykologen.platform.util.Lazy;
 import se.olaslab.psykologen.session.ChatMessage;
 import se.olaslab.psykologen.session.Role;
-import spola.client.RestClient;
-import spola.json.codec.JsonCodec;
-import spola.util.Lazy;
 
-/** OpenAIs Chat Completions över {@code spola.client}. */
+/** OpenAIs Chat Completions över {@link RestClient}. */
 public class OpenAiClient implements AiClient {
 
     public static final URI API = URI.create("https://api.openai.com");

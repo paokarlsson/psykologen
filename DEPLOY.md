@@ -5,7 +5,7 @@ port 80 och 443 och löser TLS automatiskt.
 
 ```
 Internet ──► caddy (80/443, TLS)
-               ├── /api/*  ──► backend  (Java på Spola, ingen port mot hosten)
+               ├── /api/*  ──► backend  (Java, ingen port mot hosten)
                └── /*      ──► frontend (byggd Angular-app, statiska filer)
 ```
 

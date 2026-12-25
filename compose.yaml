@@ -10,7 +10,7 @@ services:
     command: >
       sh -c "java Build.java compile &&
       java -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
-      --module-path lib:out/main --module psykologen/se.olaslab.psykologen.PsykologenApplication"
+      --module-path out/main --module psykologen/se.olaslab.psykologen.PsykologenApplication"
 
   # Skapar en lösenordshash till backend/.env: docker compose run --rm hash-password 'ditt_lösenord'
   # Profilen gör att den inte startar med docker compose up.

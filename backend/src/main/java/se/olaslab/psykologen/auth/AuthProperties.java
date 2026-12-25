@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-import spola.config.Config;
+import se.olaslab.psykologen.platform.config.Config;
 
 public class AuthProperties {
 

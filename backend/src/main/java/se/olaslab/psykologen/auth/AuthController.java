@@ -1,20 +1,20 @@
 package se.olaslab.psykologen.auth;
 
-import static spola.json.codec.JsonCodec.field;
-import static spola.json.codec.JsonCodecs.STRING;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodec.field;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.STRING;
 
 import java.io.IOException;
 
-import spola.http.Response;
-import spola.json.JsonObject;
-import spola.json.codec.JsonCodec;
-import spola.security.AuthResult;
-import spola.security.Authenticator;
-import spola.security.Identity;
-import spola.security.web.WebSecurity;
-import spola.web.Responses;
-import spola.web.RouterBuilder;
-import spola.web.WebRequest;
+import se.olaslab.psykologen.platform.http.Response;
+import se.olaslab.psykologen.platform.json.JsonObject;
+import se.olaslab.psykologen.platform.json.codec.JsonCodec;
+import se.olaslab.psykologen.platform.security.AuthResult;
+import se.olaslab.psykologen.platform.security.Authenticator;
+import se.olaslab.psykologen.platform.security.Identity;
+import se.olaslab.psykologen.platform.security.web.WebSecurity;
+import se.olaslab.psykologen.platform.web.Responses;
+import se.olaslab.psykologen.platform.web.RouterBuilder;
+import se.olaslab.psykologen.platform.web.WebRequest;
 
 /** {@code /api/auth}: inloggning, utloggning och vem som är inloggad. */
 public class AuthController {

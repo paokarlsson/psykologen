@@ -1,12 +1,12 @@
 package se.olaslab.psykologen.service.ai;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
-import static spola.test.Assertions.assertEquals;
-import static spola.test.Assertions.assertFalse;
-import static spola.test.Assertions.assertThrows;
-import static spola.test.Assertions.assertTrue;
-import static spola.test.Tests.suite;
-import static spola.test.Tests.test;
+import static se.olaslab.psykologen.testing.Assertions.assertEquals;
+import static se.olaslab.psykologen.testing.Assertions.assertFalse;
+import static se.olaslab.psykologen.testing.Assertions.assertThrows;
+import static se.olaslab.psykologen.testing.Assertions.assertTrue;
+import static se.olaslab.psykologen.testing.Suite.suite;
+import static se.olaslab.psykologen.testing.Suite.test;
 
 import java.io.IOException;
 import java.net.URI;
@@ -16,19 +16,19 @@ import java.util.List;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import se.olaslab.psykologen.platform.client.RestClientResponseException;
+import se.olaslab.psykologen.platform.client.RestClientTransportException;
+import se.olaslab.psykologen.platform.client.Retry;
+import se.olaslab.psykologen.platform.http.Headers;
+import se.olaslab.psykologen.platform.http.HttpServer;
+import se.olaslab.psykologen.platform.http.HttpServerOptions;
+import se.olaslab.psykologen.platform.http.Response;
+import se.olaslab.psykologen.platform.json.Json;
+import se.olaslab.psykologen.platform.json.JsonArray;
+import se.olaslab.psykologen.platform.json.JsonObject;
 import se.olaslab.psykologen.session.ChatMessage;
 import se.olaslab.psykologen.session.Role;
-import se.olaslab.psykologen.spolabehov.retry.Retry;
-import spola.client.RestClientResponseException;
-import spola.client.RestClientTransportException;
-import spola.http.Headers;
-import spola.http.HttpServer;
-import spola.http.HttpServerOptions;
-import spola.http.Response;
-import spola.json.Json;
-import spola.json.JsonArray;
-import spola.json.JsonObject;
-import spola.test.Suite;
+import se.olaslab.psykologen.testing.Suite;
 
 /** AI-klienterna mot servrar som spelar Anthropic och OpenAI. */
 public final class AiClientTest {

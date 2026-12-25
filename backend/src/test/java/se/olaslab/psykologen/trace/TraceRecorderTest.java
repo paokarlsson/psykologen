@@ -1,19 +1,19 @@
 package se.olaslab.psykologen.trace;
 
-import static spola.test.Assertions.assertEquals;
-import static spola.test.Assertions.assertNotNull;
-import static spola.test.Assertions.assertNull;
-import static spola.test.Assertions.assertThrows;
-import static spola.test.Assertions.assertTrue;
-import static spola.test.Tests.suite;
-import static spola.test.Tests.test;
+import static se.olaslab.psykologen.testing.Assertions.assertEquals;
+import static se.olaslab.psykologen.testing.Assertions.assertNotNull;
+import static se.olaslab.psykologen.testing.Assertions.assertNull;
+import static se.olaslab.psykologen.testing.Assertions.assertThrows;
+import static se.olaslab.psykologen.testing.Assertions.assertTrue;
+import static se.olaslab.psykologen.testing.Suite.suite;
+import static se.olaslab.psykologen.testing.Suite.test;
 
 import java.util.List;
 
 import se.olaslab.psykologen.service.ai.AiResponse;
 import se.olaslab.psykologen.session.ChatMessage;
 import se.olaslab.psykologen.session.Role;
-import spola.test.Suite;
+import se.olaslab.psykologen.testing.Suite;
 
 public final class TraceRecorderTest {
 

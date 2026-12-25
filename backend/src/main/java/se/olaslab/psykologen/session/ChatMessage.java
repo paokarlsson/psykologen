@@ -1,13 +1,13 @@
 package se.olaslab.psykologen.session;
 
-import static spola.json.codec.JsonCodec.field;
-import static spola.json.codec.JsonCodec.optionalField;
-import static spola.json.codec.JsonCodecs.LONG;
-import static spola.json.codec.JsonCodecs.STRING;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodec.field;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodec.optionalField;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.LONG;
+import static se.olaslab.psykologen.platform.json.codec.JsonCodecs.STRING;
 
 import java.util.Optional;
 
-import spola.json.codec.JsonCodec;
+import se.olaslab.psykologen.platform.json.codec.JsonCodec;
 
 public record ChatMessage(
         Role role,

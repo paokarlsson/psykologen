@@ -29,13 +29,13 @@ inte ett försök att bygga något som ska likna verklig terapi.
 ## Hur det fungerar
 
 ```
-Angular (frontend)  →  Java på Spola (backend)  →  OpenAI API
+Angular (frontend)  →  Java (backend)  →  OpenAI API
 ```
 
 - **Frontend**: Angular. Visar chatten och skickar meddelanden.
-- **Backend**: Java 25 på [Spola](https://github.com/paokarlsson/spola),
-  ett ramverk som ersätter Spring Boot med vanlig Java-kod och inga
-  beroenden utöver JDK:n. Tar emot meddelanden, skickar dem vidare
+- **Backend**: Java 25 utan ramverk eller bibliotek, bara JDK:n.
+  Webbservern, JSON, sessionerna och inloggningsskyddet ligger som
+  vanlig Java-kod i `backend/`, i paketet `platform`. Tar emot meddelanden, skickar dem vidare
   till OpenAI, och returnerar svaret. Tidigare var det Spring Boot;
   API:t och filerna i `backend/data/` är desamma.
 - **AI:n** styrs av en systemprompt som beskriver vem "Erik" är.
@@ -117,7 +117,7 @@ koppla på en JVM-debugger mot backend om du vill.
 ## Struktur
 
 ```
-backend/    Java-API på Spola
+backend/    Java-API, bara JDK:n
 frontend/   Angular-app
 ```
 
@@ -163,8 +163,7 @@ Kvar att göra om appen får mer trafik än en handfull inloggningar:
 ## Status
 
 Fungerande prototyp, men inte klar. Inloggning och användarseparation
-finns, men någon fullständig säkerhetsgranskning är inte gjord – backend
-bygger på Spola 0.x, vars säkerhetsmoduler inte är granskade av en
-människa – och
-varningen högst upp gäller fortfarande: lägg inte in riktiga
+finns, men någon fullständig säkerhetsgranskning är inte gjord. Backend
+har egen kod för HTTP, sessioner, CSRF och BCrypt (paketet `platform`),
+och den är inte granskad av en människa. Varningen högst upp gäller fortfarande: lägg inte in riktiga
 patientuppgifter här.

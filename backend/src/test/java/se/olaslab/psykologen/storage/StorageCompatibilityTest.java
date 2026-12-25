@@ -1,9 +1,9 @@
 package se.olaslab.psykologen.storage;
 
-import static spola.test.Assertions.assertEquals;
-import static spola.test.Assertions.assertTrue;
-import static spola.test.Tests.suite;
-import static spola.test.Tests.test;
+import static se.olaslab.psykologen.testing.Assertions.assertEquals;
+import static se.olaslab.psykologen.testing.Assertions.assertTrue;
+import static se.olaslab.psykologen.testing.Suite.suite;
+import static se.olaslab.psykologen.testing.Suite.test;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 import se.olaslab.psykologen.prompt.PromptStore;
-import spola.test.Suite;
+import se.olaslab.psykologen.testing.Suite;
 
 /** Filerna som Spring-versionen skrev med Jackson läses som förut, så en uppgradering tappar inget. */
 public final class StorageCompatibilityTest {
